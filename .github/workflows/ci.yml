@@ -23,7 +23,9 @@ jobs:
       - run: npm ci
       - run: npm audit --omit=dev
       - run: cargo install cargo-audit --locked
-      - run: cargo audit --file src-tauri/Cargo.lock
+      # RUSTSEC-2024-0429 (glib, GTK3 stack of Tauri on Linux) cannot be fixed until Tauri moves to
+      # gtk-rs >= 0.20; the risk is accepted. Unmaintained warnings do not fail the job.
+      - run: cargo audit --file src-tauri/Cargo.lock --ignore RUSTSEC-2024-0429
   desktop:
     name: ${{ matrix.artifact }} build and tests
     needs: security
