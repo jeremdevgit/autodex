@@ -3,11 +3,13 @@
 ## Unreleased / Non publié
 
 ### English
+- Share and compare: export your collection (or one brand, with or without photos) to a small file, and open another player's file to see which cars you have in common. No server; imported files are strictly validated (format, version, size, ids, photos) and only displayed, never merged or executed.
 - Dependencies updated: Tauri 2.13 (API, CLI, crate), onnxruntime-web 1.31, React 19.3, Vite 8.4, Vitest, lucide-react; security fixes `cookie` 0.18.3 (RUSTSEC-2026-0594) and `url` 2.5.9 (RUSTSEC-2026-0592).
 - Minimum Rust version corrected to 1.92 (required by the dependencies).
 - CI: the Rust audit ignores RUSTSEC-2024-0429 (glib, GTK3 stack of Tauri on Linux, not fixable until Tauri moves to gtk-rs 0.20); `tiny_http` is kept because the desktop app needs an embedded HTTP server for phones on the local network.
 
 ### Français
+- Partage et comparaison : exportez votre collection (ou une marque, avec ou sans photos) dans un petit fichier et ouvrez celui d'un autre joueur pour voir les voitures en commun. Sans serveur ; les fichiers importés sont strictement validés (format, version, taille, identifiants, photos) et seulement affichés, jamais fusionnés ni exécutés.
 - Dépendances mises à jour : Tauri 2.13 (API, CLI, crate), onnxruntime-web 1.31, React 19.3, Vite 8.4, Vitest, lucide-react ; correctifs de sécurité `cookie` 0.18.3 (RUSTSEC-2026-0594) et `url` 2.5.9 (RUSTSEC-2026-0592).
 - Version minimale de Rust corrigée à 1.92 (exigée par les dépendances).
 - CI : l'audit Rust ignore RUSTSEC-2024-0429 (glib, pile GTK3 de Tauri sous Linux, non corrigeable tant que Tauri n'est pas passé à gtk-rs 0.20) ; `tiny_http` est conservé car l'app de bureau a besoin d'un serveur HTTP intégré pour les téléphones du réseau local.

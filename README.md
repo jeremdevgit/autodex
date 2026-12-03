@@ -43,6 +43,7 @@ Take a photo of a car in the street, the **on-device AI** suggests the model, an
 | Photo recognition | ResNet-50 running **locally** in WebAssembly; nothing is uploaded |
 | Sort and filter | Brand, body, rarity, value, energy, decade, owned/missing; "By year" view |
 | Backup | Full export to one JSON file (photos included); merge or replace on import |
+| Sharing | Export a collection (or one brand) to a small file; open another player’s file to compare, read-only, no server |
 | Phone ↔ computer | The desktop app hosts a local server protected by an 8-character pairing code; per-photo merge |
 | Self-hosting | `npm run build && npm run server`, or the `Dockerfile` for a NAS |
 

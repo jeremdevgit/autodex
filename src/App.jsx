@@ -3,6 +3,7 @@ import { Camera, Check, ChevronLeft, Download, Gauge, Grid3x3, ImagePlus, Lock, 
 import { catalog, byId, brands, years, TYPES, ENERGIES, RARITIES, VALUE_BANDS, rarityRank } from './catalog';
 import { readState, writeState, readSettings, writeSettings, newSighting, deleteSighting, importFile, exportState, compressPhoto } from './storage';
 import { liveSightings, mergeStates } from './merge';
+import { buildShare, readShareFile, compareShare, downloadShare } from './share';
 import { recognize, preload, CONFIDENT } from './recognition';
 import { detectHostServer, isDesktop, syncWithServer, startDesktopServer, stopDesktopServer, desktopServerStatus } from './sync';
 import { LANGS, makeT, detectLang, describe } from './i18n';
@@ -218,12 +219,44 @@ function CaptureFlow({ t, lang, presetCarId, onClose, onSave }) {
   );
 }
 
+function ShareView({ t, share, state, onClose }) {
+  const cmp = useMemo(() => compareShare(state, share, id => byId.get(id)?.brand), [state, share]);
+  const photos = new Map(share.cars.filter(c => c.photo).map(c => [c.carId, c.photo]));
+  const list = (title, ids) => ids.length > 0 && (
+    <section>
+      <h3>{t(title, { n: ids.length })}</h3>
+      <ul className="share-list">
+        {ids.map(id => byId.get(id)).filter(Boolean).map(car => (
+          <li key={car.id}>{photos.has(car.id) && <img src={photos.get(car.id)} alt="" width="48" height="36" />}{car.brand} {car.model} ({car.year})</li>
+        ))}
+      </ul>
+    </section>
+  );
+  return (
+    <div className="modal" role="dialog" aria-modal="true" aria-label={t('share')}>
+      <div className="sheet settings">
+        <button className="icon close" onClick={onClose} aria-label={t('close')}><X size={20} /></button>
+        <h2>{share.name ? t('share_title', { name: share.name }) : t('share_title_anonymous')}</h2>
+        {share.unknown > 0 && <p className="fine">{t('share_unknown', { n: share.unknown })}</p>}
+        {list('share_common', cmp.common)}
+        {list('share_only_theirs', cmp.onlyTheirs)}
+        {list('share_only_mine', cmp.onlyMine)}
+      </div>
+    </div>
+  );
+}
+
 function SettingsPanel({ t, lang, setLang, state, setState, settings, setSettings, hostServer, onClose }) {
   const [msg, setMsg] = useState('');
   const [server, setServer] = useState(null);
   const [port, setPort] = useState(4174);
   const importer = useRef(null);
   const [importMode, setImportMode] = useState('merge');
+  const [shareName, setShareName] = useState('');
+  const [sharePhotos, setSharePhotos] = useState(false);
+  const [shareBrand, setShareBrand] = useState('');
+  const [received, setReceived] = useState(null);
+  const shareInput = useRef(null);
   const desktop = isDesktop();
 
   useEffect(() => {
@@ -245,6 +278,21 @@ function SettingsPanel({ t, lang, setLang, state, setState, settings, setSetting
     if (!file) return;
     try { setState(await importFile(file, state, importMode)); setMsg(t('imported')); }
     catch { setMsg(t('err.invalid')); }
+  }
+  function onShareExport() {
+    const ids = shareBrand ? new Set(catalog.filter(c => c.brand === shareBrand).map(c => c.id)) : undefined;
+    let omitted = 0;
+    const share = buildShare(state, { carIds: ids, withPhotos: sharePhotos, name: shareName, brand: shareBrand, onOmitted: n => { omitted = n; } });
+    if (share.cars.length === 0) { setMsg(t('share_empty')); return; }
+    downloadShare(share);
+    setMsg(omitted > 0 ? t('share_omitted', { n: omitted }) : '');
+  }
+  async function onShareOpen(e) {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try { setReceived(await readShareFile(file, new Set(byId.keys()))); setMsg(''); }
+    catch (err) { setMsg(err.message === 'too_large' ? t('err.too_large') : t('err.invalid')); }
   }
   async function toggleServer() {
     try {
@@ -281,6 +329,23 @@ function SettingsPanel({ t, lang, setLang, state, setState, settings, setSetting
             <input ref={importer} type="file" accept="application/json,.json" hidden onChange={onImport} />
           </div>
         </section>
+        <section>
+          <h3>{t('share')}</h3>
+          <p className="fine">{t('share_note')}</p>
+          <label className="field">{t('share_name')}<input value={shareName} maxLength={40} onChange={e => setShareName(e.target.value)} /></label>
+          <label className="field">{t('brand')}
+            <select value={shareBrand} onChange={e => setShareBrand(e.target.value)}>
+              <option value="">{t('all_brands')}</option>
+              {brands.map(b => <option key={b} value={b}>{b}</option>)}
+            </select>
+          </label>
+          <label><input type="checkbox" checked={sharePhotos} onChange={e => setSharePhotos(e.target.checked)} /> {t('share_photos')}</label>
+          <div className="row">
+            <button onClick={onShareExport}><Download size={16} />{t('share_export')}</button>
+            <button onClick={() => shareInput.current?.click()}><Upload size={16} />{t('share_open')}</button>
+            <input ref={shareInput} type="file" accept="application/json,.json" hidden onChange={onShareOpen} />
+          </div>
+        </section>
         {desktop && (
           <section>
             <h3><Server size={16} />{t('server')}</h3>
@@ -307,6 +372,7 @@ function SettingsPanel({ t, lang, setLang, state, setState, settings, setSetting
           {settings.lastSync && <p className="fine">{t('last_sync')} {new Date(settings.lastSync).toLocaleString(lang)}</p>}
         </section>
         {msg && <p className="status" role="status">{msg}</p>}
+        {received && <ShareView t={t} share={received} state={state} onClose={() => setReceived(null)} />}
         <section className="about">
           <p>{t('about')}</p>
           <p className="fine">{t('credits')}</p>
