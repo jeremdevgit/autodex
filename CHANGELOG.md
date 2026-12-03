@@ -1,6 +1,6 @@
 # Changelog / Historique
 
-## Unreleased / Non publié
+## 0.2.0 — 2026-12-03
 
 ### English
 - Share and compare: export your collection (or one brand, with or without photos) to a small file, and open another player's file to see which cars you have in common. No server; imported files are strictly validated (format, version, size, ids, photos) and only displayed, never merged or executed.
