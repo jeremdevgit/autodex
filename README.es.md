@@ -43,6 +43,7 @@ Haz una foto a un coche en la calle, la **IA del dispositivo** propone el modelo
 | Reconocimiento de fotos | ResNet-50 ejecutado **localmente** en WebAssembly; no se sube nada |
 | Ordenar y filtrar | Marca, carrocería, rareza, valor, energía, década, conseguidos/pendientes; vista «Por año» |
 | Copia de seguridad | Exportación completa a un JSON (fotos incluidas); importación fusionando o reemplazando |
+| Compartir | Exporta una colección (o una marca) en un archivo pequeño; abre el de otro jugador para comparar, solo lectura, sin servidor |
 | Móvil ↔ ordenador | La app de escritorio aloja un servidor local protegido por un código de emparejamiento de 8 caracteres; fusión foto a foto |
 | Autoalojamiento | `npm run build && npm run server`, o el `Dockerfile` para un NAS |
 

@@ -43,6 +43,7 @@ Fotografiere ein Auto auf der Straße, die **KI auf dem Gerät** schlägt das Mo
 | Bilderkennung | ResNet-50 läuft **lokal** in WebAssembly; nichts wird hochgeladen |
 | Sortieren und filtern | Marke, Karosserie, Seltenheit, Wert, Antrieb, Jahrzehnt, vorhanden/fehlend; Ansicht „Nach Jahr“ |
 | Sicherung | Vollständiger Export in eine JSON-Datei (mit Fotos); Import durch Zusammenführen oder Ersetzen |
+| Teilen | Sammlung (oder eine Marke) in eine kleine Datei exportieren; Datei eines anderen Spielers schreibgeschützt zum Vergleichen öffnen, ohne Server |
 | Smartphone ↔ Computer | Die Desktop-App stellt einen lokalen Server bereit, geschützt durch einen 8-stelligen Kopplungscode; Abgleich pro Foto |
 | Selbst hosten | `npm run build && npm run server` oder das `Dockerfile` für ein NAS |
 

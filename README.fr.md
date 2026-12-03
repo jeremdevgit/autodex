@@ -43,6 +43,7 @@ Prenez en photo une voiture dans la rue, l'**IA embarquée** propose le modèle,
 | Reconnaissance photo | ResNet-50 exécuté **localement** en WebAssembly ; rien n'est envoyé |
 | Tri et filtres | Marque, carrosserie, rareté, valeur, énergie, décennie, possédées/manquantes ; vue « Par année » |
 | Sauvegarde | Export complet dans un fichier JSON (photos comprises) ; import en fusion ou en remplacement |
+| Partage | Export d’une collection (ou d’une marque) en petit fichier ; ouverture du fichier d’un autre joueur pour comparer, en lecture seule, sans serveur |
 | Téléphone ↔ ordinateur | L'application de bureau héberge un serveur local protégé par un code d'appairage de 8 caractères ; fusion photo par photo |
 | Auto-hébergement | `npm run build && npm run server`, ou le `Dockerfile` pour un NAS |
 
