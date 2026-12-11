@@ -25,6 +25,11 @@ describe('buildLatest', () => {
   it('accepts pre-release tags', () => {
     expect(build({ tag: 'v0.3.1-beta.1' }).version).toBe('0.3.1-beta.1');
   });
+  it('announces the given app version when the tag carries a pre-release suffix', () => {
+    const j = build({ tag: 'v0.3.2-beta.1', version: '0.3.2' });
+    expect(j.version).toBe('0.3.2');
+    expect(j.platforms['linux-x86_64'].url).toContain('/download/v0.3.2-beta.1/');
+  });
   it('fails when a signature or an artifact is missing, or the tag is odd', () => {
     expect(() => build({ names: names.filter(n => n !== 'AutoDex_0.3.0_amd64.AppImage.sig') })).toThrow(/missing signature/);
     expect(() => build({ names: names.filter(n => !n.includes('app.tar.gz')) })).toThrow(/exactly one/);
