@@ -398,6 +398,7 @@ export default function App() {
   const t = useMemo(() => makeT(lang), [lang]);
   const [state, setStateRaw] = useState(null);
   const [settings, setSettingsRaw] = useState({});
+  const [settingsLoaded, setSettingsLoaded] = useState(false);
   const [view, setView] = useState('collection');
   const [open, setOpen] = useState(null);
   const [capture, setCapture] = useState(null);
@@ -408,10 +409,10 @@ export default function App() {
 
   useEffect(() => {
     readState().then(setStateRaw);
-    readSettings().then(s => { setSettingsRaw(s); if (s.lang && LANGS.some(([c]) => c === s.lang)) setLangState(s.lang); });
+    readSettings().then(s => { setSettingsRaw(s); setSettingsLoaded(true); if (s.lang && LANGS.some(([c]) => c === s.lang)) setLangState(s.lang); });
     detectHostServer().then(setHostServer);
   }, []);
-  const updater = useUpdater(settings, state !== null);
+  const updater = useUpdater(settings, settingsLoaded);
   useEffect(() => { document.documentElement.lang = lang; document.title = t('title'); }, [lang, t]);
   useEffect(() => setLimit(PAGE), [f, view]);
 

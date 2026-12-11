@@ -2,15 +2,15 @@
 
 ## Non publié / Unreleased
 
-### English
-- Automatic updates (desktop app): a check 10 seconds after launch, then every 24 hours, shows a discreet banner with the release notes and "Install" / "Later" buttons. The download is verified against a Minisign signature (public key embedded in the app) before the installer replaces the app silently, keeping all data, and the app relaunches. Setting "Check for updates automatically" (on by default) and "Check now" button. The only connection added is GitHub; nothing personal is sent. Linux .deb installs cannot update in place: the banner links to the release page.
-- Releases: the CI signs the installers and the macOS update archive and publishes `latest.json` with the release (secrets `UPDATE_SIGNING_KEY` and `UPDATE_SIGNING_KEY_PASSWORD`).
-- Last manual installation: users must install the first version containing this system by hand; later ones update themselves.
-
 ### Français
 - Mise à jour automatique (application de bureau) : une vérification 10 secondes après le lancement, puis toutes les 24 heures, affiche un bandeau discret avec les nouveautés et les boutons « Installer » / « Plus tard ». Le téléchargement est vérifié avec une signature Minisign (clé publique intégrée à l'app) avant que l'installateur remplace l'app en silence, en gardant toutes les données, puis l'app se relance. Réglage « Rechercher les mises à jour automatiquement » (activé par défaut) et bouton « Rechercher maintenant ». Seule connexion ajoutée : GitHub ; rien de personnel n'est envoyé. Les installations Linux .deb ne peuvent pas se mettre à jour sur place : le bandeau renvoie vers la page de la version.
 - Versions : la CI signe les installateurs et l'archive de mise à jour macOS et publie `latest.json` avec la version (secrets `UPDATE_SIGNING_KEY` et `UPDATE_SIGNING_KEY_PASSWORD`).
 - Dernière installation manuelle : il faut installer à la main la première version qui contient ce système ; les suivantes se mettent à jour seules.
+
+### English
+- Automatic updates (desktop app): a check 10 seconds after launch, then every 24 hours, shows a discreet banner with the release notes and "Install" / "Later" buttons. The download is verified against a Minisign signature (public key embedded in the app) before the installer replaces the app silently, keeping all data, and the app relaunches. Setting "Check for updates automatically" (on by default) and "Check now" button. The only connection added is GitHub; nothing personal is sent. Linux .deb installs cannot update in place: the banner links to the release page.
+- Releases: the CI signs the installers and the macOS update archive and publishes `latest.json` with the release (secrets `UPDATE_SIGNING_KEY` and `UPDATE_SIGNING_KEY_PASSWORD`).
+- Last manual installation: users must install the first version containing this system by hand; later ones update themselves.
 
 ## 0.2.1 — 2026-12-11 — Sécurité / Security
 
