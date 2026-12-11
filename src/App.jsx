@@ -9,6 +9,7 @@ import { detectHostServer, isDesktop, syncWithServer, startDesktopServer, stopDe
 import { LANGS, makeT, detectLang, describe } from './i18n';
 import { silhouetteSvg } from './shapes';
 import Car3D from './Car3D';
+import { UpdateBanner, useUpdater } from './UpdateBanner';
 
 const PAGE = 60;
 
@@ -246,7 +247,7 @@ function ShareView({ t, share, state, onClose }) {
   );
 }
 
-function SettingsPanel({ t, lang, setLang, state, setState, settings, setSettings, hostServer, onClose }) {
+function SettingsPanel({ t, lang, setLang, state, setState, settings, setSettings, hostServer, updater, onClose }) {
   const [msg, setMsg] = useState('');
   const [server, setServer] = useState(null);
   const [port, setPort] = useState(4174);
@@ -363,6 +364,16 @@ function SettingsPanel({ t, lang, setLang, state, setState, settings, setSetting
             )}
           </section>
         )}
+        {desktop && (
+          <section>
+            <h3><Download size={16} />{t('updates')}</h3>
+            <label className="check"><input type="checkbox" checked={updater.enabled} onChange={e => setSettings({ ...settings, autoUpdate: e.target.checked })} />{t('update_auto')}</label>
+            <button onClick={() => updater.check(true)} disabled={updater.phase === 'checking'}>{updater.phase === 'checking' ? t('update_checking') : t('update_check_now')}</button>
+            {updater.result === 'none' && <p className="fine" role="status">{t('update_none')}</p>}
+            {updater.result === 'error' && <p className="fine" role="status">{t('update_check_failed')}</p>}
+            <p className="fine">{t('update_privacy')}</p>
+          </section>
+        )}
         <section>
           <h3><RefreshCw size={16} />{t('sync')}</h3>
           <p className="fine">{hostServer ? t('sync_host_note') : t('sync_note')}</p>
@@ -400,6 +411,7 @@ export default function App() {
     readSettings().then(s => { setSettingsRaw(s); if (s.lang && LANGS.some(([c]) => c === s.lang)) setLangState(s.lang); });
     detectHostServer().then(setHostServer);
   }, []);
+  const updater = useUpdater(settings, state !== null);
   useEffect(() => { document.documentElement.lang = lang; document.title = t('title'); }, [lang, t]);
   useEffect(() => setLimit(PAGE), [f, view]);
 
@@ -465,6 +477,8 @@ export default function App() {
         </nav>
       </header>
 
+      <UpdateBanner t={t} u={updater} />
+
       <section className="filters" aria-label={t('filters')}>
         <label className="search"><Search size={16} /><input value={f.q} onChange={e => set('q', e.target.value)} placeholder={t('search')} /></label>
         <select value={f.brand} onChange={e => set('brand', e.target.value)} aria-label={t('brand')}><option value="">{t('all_brands')}</option>{brands.map(b => <option key={b}>{b}</option>)}</select>
@@ -498,7 +512,7 @@ export default function App() {
 
       {car && <Detail car={car} sightings={owned.get(car.id) || []} t={t} lang={lang} onClose={() => setOpen(null)} onCapture={id => setCapture({ carId: id })} onDelete={id => setState(deleteSighting(state, id))} />}
       {capture && <CaptureFlow t={t} lang={lang} presetCarId={capture.carId} onClose={() => setCapture(null)} onSave={save} />}
-      {showSettings && <SettingsPanel t={t} lang={lang} setLang={setLang} state={state} setState={s => setState(mergeStates({ sightings: [] }, s))} settings={settings} setSettings={setSettings} hostServer={hostServer} onClose={() => setShowSettings(false)} />}
+      {showSettings && <SettingsPanel t={t} lang={lang} setLang={setLang} state={state} setState={s => setState(mergeStates({ sightings: [] }, s))} settings={settings} setSettings={setSettings} hostServer={hostServer} updater={updater} onClose={() => setShowSettings(false)} />}
     </div>
   );
 }

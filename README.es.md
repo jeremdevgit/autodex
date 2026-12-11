@@ -57,7 +57,7 @@ Descarga la [última versión](https://github.com/jeremdevgit/autodex/releases/l
 
 ## Privacidad
 
-Sin telemetría, sin cuenta, sin peticiones externas: el modelo, las fuentes y el motor van incluidos. Las fotos se quedan en la app y solo salen del dispositivo si exportas o sincronizas. El servidor de sincronización solo acepta datos validados, bloquea una dirección tras 10 códigos erróneos y está pensado para la red de casa: ponle HTTPS delante antes de exponerlo.
+Sin telemetría, sin cuenta, sin peticiones externas: el modelo, las fuentes y el motor van incluidos. Las fotos se quedan en la app y solo salen del dispositivo si exportas o sincronizas. El servidor de sincronización solo acepta datos validados, bloquea una dirección tras 10 códigos erróneos y está pensado para la red de casa: ponle HTTPS delante antes de exponerlo. La única excepción es la búsqueda de actualizaciones de la app de escritorio: contacta con GitHub (github.com, api.github.com, objects.githubusercontent.com), no envía datos personales, se puede desactivar en Ajustes y cada actualización solo se instala tras verificar su firma.
 
 ## Compilar
 

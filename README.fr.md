@@ -57,7 +57,7 @@ Récupérez la [dernière version](https://github.com/jeremdevgit/autodex/releas
 
 ## Confidentialité
 
-Ni télémétrie, ni compte, ni requête externe : le modèle, les polices et le moteur sont inclus. Les photos restent dans l'application et ne quittent l'appareil que si vous exportez ou synchronisez. Le serveur de synchro n'accepte que des données validées, bloque une adresse après 10 codes erronés et est prévu pour le réseau de la maison — placez-le derrière HTTPS avant de l'exposer.
+Ni télémétrie, ni compte, ni requête externe : le modèle, les polices et le moteur sont inclus. Les photos restent dans l'application et ne quittent l'appareil que si vous exportez ou synchronisez. Le serveur de synchro n'accepte que des données validées, bloque une adresse après 10 codes erronés et est prévu pour le réseau de la maison — placez-le derrière HTTPS avant de l'exposer. Seule exception, la recherche de mises à jour de l'application de bureau : elle contacte GitHub (github.com, api.github.com, objects.githubusercontent.com), n'envoie aucune donnée personnelle, se désactive dans les Réglages, et chaque mise à jour n'est installée qu'après vérification de sa signature.
 
 ## Compiler
 

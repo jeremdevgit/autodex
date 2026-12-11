@@ -20,6 +20,7 @@
   "bundle": {
     "active": true,
     "targets": ["nsis", "dmg", "deb", "appimage"],
+    "createUpdaterArtifacts": true,
     "publisher": "jeremdevgit",
     "copyright": "© 2026 jeremdevgit — GPL-3.0-or-later",
     "category": "Entertainment",
@@ -29,5 +30,12 @@
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
     "windows": { "nsis": { "languages": ["English", "French", "Spanish", "German", "Italian", "Portuguese", "SimpChinese", "Japanese"], "displayLanguageSelector": true, "installMode": "currentUser" } },
     "macOS": { "minimumSystemVersion": "11.0" }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDYxNDQ1MkY0NTY3QzM5M0IKUldRN09YeFc5RkpFWVVSZndKd0dudzZIYm1tQjBpUmlFRjBGRng5YkFoMkFTMUN3Z3ZCWFUvMFUK",
+      "endpoints": ["https://github.com/jeremdevgit/autodex/releases/latest/download/latest.json"],
+      "windows": { "installMode": "quiet" }
+    }
   }
 }
