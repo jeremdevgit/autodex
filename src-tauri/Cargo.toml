@@ -1,6 +1,6 @@
 [package]
 name = "autodex"
-version = "0.2.1"
+version = "0.3.0"
 description = "Snap, identify and collect cars"
 authors = ["jeremdevgit"]
 license = "GPL-3.0-or-later"
