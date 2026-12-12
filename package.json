@@ -19,7 +19,7 @@
     "@tauri-apps/plugin-opener": "^2.7.3",
     "@tauri-apps/plugin-process": "^2.4.0",
     "@tauri-apps/plugin-updater": "^2.14.1",
-    "lucide-react": "^1.87.0",
+    "lucide-react": "^1.89.0",
     "onnxruntime-web": "^1.31.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -28,7 +28,7 @@
   "devDependencies": {
     "@tauri-apps/cli": "^2.13.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "vite": "^8.4.1",
+    "vite": "^8.4.2",
     "vitest": "^5.1.2"
   },
   "description": "Snap, identify and collect cars: an offline car collection game with on-device AI.",
