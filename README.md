@@ -57,7 +57,7 @@ Get the [latest release](https://github.com/jeremdevgit/autodex/releases/latest)
 
 ## Privacy
 
-No telemetry, no account, no external request: the model, fonts and runtime are bundled. Photos stay in the app and leave the device only when you export or sync. The sync server accepts only validated data, blocks an address after 10 wrong codes and is meant for a home network — put HTTPS in front before exposing it.
+No telemetry, no account, no external request: the model, fonts and runtime are bundled. Photos stay in the app and leave the device only when you export or sync. The sync server accepts only validated data, blocks an address after 10 wrong codes and is meant for a home network — put HTTPS in front before exposing it. The only exception is the desktop app's update check: it contacts GitHub (github.com, api.github.com, objects.githubusercontent.com), sends no personal data, can be turned off in Settings, and every update is installed only after its signature is verified.
 
 ## Build from source
 

@@ -53,9 +53,29 @@ fn server_status(slot: State<ServerSlot>) -> Result<server::Status, String> {
     }))
 }
 
+/// How this installation can update itself: "auto" (Windows installer, macOS app, AppImage) or
+/// "manual" (any other Linux install, e.g. the .deb, which Tauri cannot replace in place).
+fn install_kind(os: &str, appimage: bool) -> &'static str {
+    if os == "linux" && !appimage {
+        "manual"
+    } else {
+        "auto"
+    }
+}
+
+#[tauri::command]
+fn update_install_kind() -> &'static str {
+    install_kind(std::env::consts::OS, std::env::var_os("APPIMAGE").is_some())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    tauri::Builder::default()
+    let builder = tauri::Builder::default().plugin(tauri_plugin_process::init());
+    #[cfg(desktop)]
+    let builder = builder
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .plugin(tauri_plugin_opener::init());
+    builder
         .manage(ServerSlot::default())
         .setup(|app| {
             // AUTODEX_SERVER_PORT=4174 starts the local server at launch (handy for an always-on computer).
@@ -68,7 +88,25 @@ pub fn run() {
             }
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![server_start, server_stop, server_status])
+        .invoke_handler(tauri::generate_handler![
+            server_start,
+            server_stop,
+            server_status,
+            update_install_kind
+        ])
         .run(tauri::generate_context!())
         .expect("error while running AutoDex");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::install_kind;
+
+    #[test]
+    fn deb_is_manual_appimage_and_others_are_auto() {
+        assert_eq!(install_kind("linux", false), "manual");
+        assert_eq!(install_kind("linux", true), "auto");
+        assert_eq!(install_kind("windows", false), "auto");
+        assert_eq!(install_kind("macos", false), "auto");
+    }
 }

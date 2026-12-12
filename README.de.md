@@ -57,7 +57,7 @@ Hol dir die [neueste Version](https://github.com/jeremdevgit/autodex/releases/la
 
 ## Datenschutz
 
-Keine Telemetrie, kein Konto, keine externen Anfragen: Modell, Schriften und Laufzeit sind enthalten. Fotos bleiben in der App und verlassen das Gerät nur beim Export oder Abgleich. Der Sync-Server akzeptiert nur geprüfte Daten, sperrt eine Adresse nach 10 falschen Codes und ist fürs Heimnetz gedacht – vor einer Freigabe ins Internet HTTPS davorschalten.
+Keine Telemetrie, kein Konto, keine externen Anfragen: Modell, Schriften und Laufzeit sind enthalten. Fotos bleiben in der App und verlassen das Gerät nur beim Export oder Abgleich. Der Sync-Server akzeptiert nur geprüfte Daten, sperrt eine Adresse nach 10 falschen Codes und ist fürs Heimnetz gedacht – vor einer Freigabe ins Internet HTTPS davorschalten. Einzige Ausnahme ist die Update-Suche der Desktop-App: Sie kontaktiert GitHub (github.com, api.github.com, objects.githubusercontent.com), sendet keine persönlichen Daten, lässt sich in den Einstellungen abschalten, und jedes Update wird erst nach Prüfung seiner Signatur installiert.
 
 ## Selbst bauen
 

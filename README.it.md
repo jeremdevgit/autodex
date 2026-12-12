@@ -57,7 +57,7 @@ Scarica la [versione più recente](https://github.com/jeremdevgit/autodex/releas
 
 ## Privacy
 
-Niente telemetria, account o richieste esterne: modello, font e runtime sono inclusi. Le foto restano nell'app e lasciano il dispositivo solo se esporti o sincronizzi. Il server di sincronizzazione accetta solo dati validati, blocca un indirizzo dopo 10 codici errati ed è pensato per la rete di casa: mettici davanti HTTPS prima di esporlo.
+Niente telemetria, account o richieste esterne: modello, font e runtime sono inclusi. Le foto restano nell'app e lasciano il dispositivo solo se esporti o sincronizzi. Il server di sincronizzazione accetta solo dati validati, blocca un indirizzo dopo 10 codici errati ed è pensato per la rete di casa: mettici davanti HTTPS prima di esporlo. L'unica eccezione è la ricerca di aggiornamenti dell'app desktop: contatta GitHub (github.com, api.github.com, objects.githubusercontent.com), non invia dati personali, si disattiva nelle Impostazioni e ogni aggiornamento viene installato solo dopo la verifica della firma.
 
 ## Compilare
 

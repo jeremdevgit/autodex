@@ -181,3 +181,9 @@ main { padding: 6px 16px; }
 .share-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .share-list li { display: flex; align-items: center; gap: 8px; }
 .share-list img { object-fit: cover; border-radius: 4px; }
+
+.update-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 10px 16px 0; padding: 10px 14px; background: var(--panel-2); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; }
+.update-text { flex: 1 1 260px; min-width: 0; }
+.update-notes { margin: 6px 0 0; max-height: 7.5em; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.update-actions { display: flex; gap: 8px; }
+.update-banner button:disabled { opacity: .6; cursor: default; }
