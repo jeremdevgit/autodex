@@ -1,6 +1,6 @@
 # Changelog / Historique
 
-## Non publié / Unreleased
+## 0.3.0 — 2026-12-12 — Mise à jour automatique / Unreleased
 
 ### Français
 - Mise à jour automatique (application de bureau) : une vérification 10 secondes après le lancement, puis toutes les 24 heures, affiche un bandeau discret avec les nouveautés et les boutons « Installer » / « Plus tard ». Le téléchargement est vérifié avec une signature Minisign (clé publique intégrée à l'app) avant que l'installateur remplace l'app en silence, en gardant toutes les données, puis l'app se relance. Réglage « Rechercher les mises à jour automatiquement » (activé par défaut) et bouton « Rechercher maintenant ». Seule connexion ajoutée : GitHub ; rien de personnel n'est envoyé. Les installations Linux .deb ne peuvent pas se mettre à jour sur place : le bandeau renvoie vers la page de la version.
